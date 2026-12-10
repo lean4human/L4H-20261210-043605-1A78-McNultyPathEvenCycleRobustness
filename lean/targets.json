@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043605-1A78-McNultyPathEvenCycleRobustness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $G$ be any of the paths $P_{2n}$ and $P_{2n+1}$ or the cycle $C_{2n+2}$. The subscripts count vertices. For every positive integer $d$ and every realization $A=(A_v)_{v\\in V(G)}$ on $\\mathbb C^d$ with the relations below, is the greatest visibility at which the noisy measurements are jointly measurable given by\n$$\n\\eta(P_{2n})=\\eta(P_{2n+1})=\\eta(C_{2n+2})\n=\\frac{2}{2n+2}\\csc\\!\\left(\\frac{\\pi}{2n+2}\\right)?\n$$\nThe Lean target asserts that this value is feasible and that every feasible visibility is at most this value, separately for every realization of each of the three graphs.",
+          "title": "McNulty’s Conjecture 1 on incompatibility robustness of paths and even cycles",
+          "value": "The exact threshold determines the greatest compatible visibility for both path parities and identifies it with the already known value for an even cycle. It shows that the lower bounds for paths in Corollary 7 are attained and sharp."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $G$ 为路径图 $P_{2n}$、路径图 $P_{2n+1}$ 或圈图 $C_{2n+2}$，下标为顶点数。对每个正整数 $d$ 和 $\\mathbb C^d$ 上满足下列关系的每个实现 $A=(A_v)_{v\\in V(G)}$，使含噪测量联合可测的最大可见度是否满足\n$$\n\\eta(P_{2n})=\\eta(P_{2n+1})=\\eta(C_{2n+2})\n=\\frac{2}{2n+2}\\csc\\!\\left(\\frac{\\pi}{2n+2}\\right)?\n$$\nLean 目标对这三类图的每个实现分别断言，该值可达到，且任何可行可见度都不超过该值。",
+          "title": "McNulty 猜想 1：路径图与偶圈的测量不相容性鲁棒性",
+          "value": "精确阈值确定了奇数顶点和偶数顶点路径的最大联合可测可见度，并将它与已知的偶圈值联系起来。这也确定了原文推论 7 的路径下界可达到且为最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty"
+        ],
+        "locator": "§V.B.5, Conjecture 1, printed and PDF p. 9. Relevant definitions are in §II, pp. 2–3, Eqs. (2)–(4) and (8)–(11). Proposition 2 in §III, p. 4, states realization invariance.",
+        "path": "README.md",
+        "prior_credit": "McNulty gives the exact cycle formula in Corollary 3, the matching path lower bounds in Corollary 7, and numerical evidence in Figure 7. Conjecture 1 asks for the common exact value, leaving the sharp path upper bounds unresolved in v1. TrureTuring’s pinned McNultyPathRobustness.result proves the full assertion for every finite-dimensional realization.",
+        "revision": "af990b9e482478ed0e6021d6373c780180725fb0",
+        "sha256": "f8bb8ace725bf5d1bec973d4fd97c35ed80358a8225ab78b500614145e045650"
+      },
+      "state": "preparing",
+      "target_digest": "23169f6a10f64140a7ff6b7301342a4dc138f9f7f68237f59b3d4080b091eb9d"
+    }
+  }
 }
