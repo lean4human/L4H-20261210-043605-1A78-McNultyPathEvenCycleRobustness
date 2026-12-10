@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each $A_v$ is a Hermitian $d\\times d$ complex matrix with $A_v^2=I_d$. For distinct vertices $u,v$, require $A_uA_v=-A_vA_u$ when $u$ and $v$ are adjacent and $A_uA_v=A_vA_u$ otherwise. Reducible realizations are allowed.",
+      "id": "realization",
+      "lean_fragment": "structure McNultyPathTarget.Realization {m d : ℕ} (G : SimpleGraph (Fin m))\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop where\n  dimension_pos : 1 ≤ d\n  hermitian : ∀ v, (A v).IsHermitian\n  square : ∀ v, A v * A v = 1\n  adjacent : ∀ u v, u ≠ v → G.Adj u v → A u * A v = -(A v * A u)\n  nonadjacent : ∀ u v, u ≠ v → ¬ G.Adj u v → A u * A v = A v * A u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\eta\\in[0,1]$ and $s\\in\\{-1,+1\\}$, the noisy observable and its two effects are\n$$\nA_v^\\eta=\\eta A_v+(1-\\eta)\\frac{\\operatorname{tr}(A_v)}{d}I_d,\\qquad\nM_v^\\eta(s)=\\frac12(I_d+sA_v^\\eta).\n$$\nOn these graphs every vertex has a neighbor, so $\\operatorname{tr}(A_v)=0$ by anticommutation with a Hermitian involution. The effects thus agree with Eq. (10) of the paper.",
+      "id": "trace_noise_and_effects",
+      "lean_fragment": "noncomputable def McNultyPathTarget.noisyObservable {m d : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) (η : ℝ) (v : Fin m) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (η : ℂ) • A v +\n    (((1 - η) / (d : ℝ) : ℝ) : ℂ) • ((A v).trace • (1 : Matrix (Fin d) (Fin d) ℂ))\n\n/-- The two effects of the noisy observable, with true denoting the plus sign. -/\nnoncomputable def McNultyPathTarget.effect {m d : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) (η : ℝ) (v : Fin m) (s : Bool) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (1 / 2 : ℂ) • (1 + (if s then (1 : ℂ) else -1) • McNultyPathTarget.noisyObservable A η v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A visibility is feasible if there are positive semidefinite matrices $E_a$, indexed by all $a\\in\\{-1,+1\\}^{V(G)}$, such that\n$$\n\\sum_a E_a=I_d,\\qquad\n\\sum_{a:\\,a_v=s}E_a=M_v^\\eta(s)\n\\quad\\text{for every }v\\in V(G)\\text{ and }s\\in\\{-1,+1\\}.\n$$",
+      "id": "parent_and_marginals",
+      "lean_fragment": "def McNultyPathTarget.JM {m d : ℕ} (A : Fin m → Matrix (Fin d) (Fin d) ℂ) (η : ℝ) : Prop :=\n  ∃ E : (Fin m → Bool) → Matrix (Fin d) (Fin d) ℂ,\n    (∀ a, (E a).PosSemidef) ∧\n    (∑ a, E a = 1) ∧\n    ∀ v s, (∑ a ∈ Finset.univ.filter (fun a => a v = s), E a) = McNultyPathTarget.effect A η v s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\eta(P_{2n})=\\eta(P_{2n+1})=\\eta(C_{2n+2})\n=\\frac{2}{2n+2}\\csc\\!\\left(\\frac{\\pi}{2n+2}\\right)?\n$$",
+      "id": "common_visibility",
+      "lean_fragment": "noncomputable def McNultyPathTarget.visibility (n : ℕ) : ℝ :=\n  (2 / (2 * (n : ℝ) + 2)) * (Real.sin (Real.pi / (2 * (n : ℝ) + 2)))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $G$ be any of the paths $P_{2n}$ and $P_{2n+1}$ or the cycle $C_{2n+2}$. The subscripts count vertices. For every positive integer $d$ and every realization $A=(A_v)_{v\\in V(G)}$ on $\\mathbb C^d$ with the relations below, is the greatest visibility at which the noisy measurements are jointly measurable given by\n$$\n\\eta(P_{2n})=\\eta(P_{2n+1})=\\eta(C_{2n+2})\n=\\frac{2}{2n+2}\\csc\\!\\left(\\frac{\\pi}{2n+2}\\right)?\n$$\nThe Lean target asserts that this value is feasible and that every feasible visibility is at most this value, separately for every realization of each of the three graphs.",
+      "id": "even_path_greatest",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    (∀ d : ℕ, ∀ A : Fin (2 * n) → Matrix (Fin d) (Fin d) ℂ,\n      McNultyPathTarget.Realization (SimpleGraph.pathGraph (2 * n)) A →\n        IsGreatest {η : ℝ | η ∈ Set.Icc 0 1 ∧ McNultyPathTarget.JM A η}\n          (McNultyPathTarget.visibility n)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $G$ be any of the paths $P_{2n}$ and $P_{2n+1}$ or the cycle $C_{2n+2}$. The subscripts count vertices. For every positive integer $d$ and every realization $A=(A_v)_{v\\in V(G)}$ on $\\mathbb C^d$ with the relations below, is the greatest visibility at which the noisy measurements are jointly measurable given by\n$$\n\\eta(P_{2n})=\\eta(P_{2n+1})=\\eta(C_{2n+2})\n=\\frac{2}{2n+2}\\csc\\!\\left(\\frac{\\pi}{2n+2}\\right)?\n$$\nThe Lean target asserts that this value is feasible and that every feasible visibility is at most this value, separately for every realization of each of the three graphs.",
+      "id": "odd_path_greatest",
+      "lean_fragment": "    (∀ d : ℕ, ∀ A : Fin (2 * n + 1) → Matrix (Fin d) (Fin d) ℂ,\n      McNultyPathTarget.Realization (SimpleGraph.pathGraph (2 * n + 1)) A →\n        IsGreatest {η : ℝ | η ∈ Set.Icc 0 1 ∧ McNultyPathTarget.JM A η}\n          (McNultyPathTarget.visibility n)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $G$ be any of the paths $P_{2n}$ and $P_{2n+1}$ or the cycle $C_{2n+2}$. The subscripts count vertices. For every positive integer $d$ and every realization $A=(A_v)_{v\\in V(G)}$ on $\\mathbb C^d$ with the relations below, is the greatest visibility at which the noisy measurements are jointly measurable given by\n$$\n\\eta(P_{2n})=\\eta(P_{2n+1})=\\eta(C_{2n+2})\n=\\frac{2}{2n+2}\\csc\\!\\left(\\frac{\\pi}{2n+2}\\right)?\n$$\nThe Lean target asserts that this value is feasible and that every feasible visibility is at most this value, separately for every realization of each of the three graphs.",
+      "id": "even_cycle_greatest",
+      "lean_fragment": "    (∀ d : ℕ, ∀ A : Fin (2 * n + 2) → Matrix (Fin d) (Fin d) ℂ,\n      McNultyPathTarget.Realization (SimpleGraph.cycleGraph (2 * n + 2)) A →\n        IsGreatest {η : ℝ | η ∈ Set.Icc 0 1 ∧ McNultyPathTarget.JM A η}\n          (McNultyPathTarget.visibility n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af990b9e482478ed0e6021d6373c780180725fb0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the common maximum separately for each admissible realization of each graph. It encodes both existence of a normalized positive parent at the threshold and the upper bound on every feasible visibility.",
+      "credit": "Daniel McNulty posed Conjecture 1 and established the even-cycle value and matching path lower bounds in arXiv:2511.15954v1. The fixed TrureTuring declaration proves the complete common threshold.",
+      "motivation": "The sharp compatibility threshold quantifies how much trace-normalized noise renders a path of binary observables jointly measurable. The even-cycle value gives a concrete comparison for both path parities.",
+      "statement": "For each integer $n\\ge 1$, let $G$ be any of the paths $P_{2n}$ and $P_{2n+1}$ or the cycle $C_{2n+2}$. The subscripts count vertices. For every positive integer $d$ and every realization $A=(A_v)_{v\\in V(G)}$ on $\\mathbb C^d$ with the relations below, is the greatest visibility at which the noisy measurements are jointly measurable given by\n$$\n\\eta(P_{2n})=\\eta(P_{2n+1})=\\eta(C_{2n+2})\n=\\frac{2}{2n+2}\\csc\\!\\left(\\frac{\\pi}{2n+2}\\right)?\n$$\nThe Lean target asserts that this value is feasible and that every feasible visibility is at most this value, separately for every realization of each of the three graphs.",
+      "title": "McNulty’s Conjecture 1 on incompatibility robustness of paths and even cycles"
+    },
+    "zh": {
+      "contribution": "Lean 对三类图的每个合法实现分别陈述同一个最大可见度，要求在阈值处存在正且归一化的母测量，并限制所有可行可见度不超过该阈值。",
+      "credit": "Daniel McNulty 在 arXiv:2511.15954v1 中提出猜想 1，并给出偶圈精确值及与猜想一致的路径下界。固定的 TrureTuring 声明证明完整的共同阈值。",
+      "motivation": "精确的联合可测阈值量化路径图上的二结果可观测量需要多少迹归一化噪声才能联合测量。已知的偶圈值为两种顶点数奇偶性的路径提供比较。",
+      "statement": "对每个整数 $n\\ge 1$，令 $G$ 为路径图 $P_{2n}$、路径图 $P_{2n+1}$ 或圈图 $C_{2n+2}$，下标为顶点数。对每个正整数 $d$ 和 $\\mathbb C^d$ 上满足下列关系的每个实现 $A=(A_v)_{v\\in V(G)}$，使含噪测量联合可测的最大可见度是否满足\n$$\n\\eta(P_{2n})=\\eta(P_{2n+1})=\\eta(C_{2n+2})\n=\\frac{2}{2n+2}\\csc\\!\\left(\\frac{\\pi}{2n+2}\\right)?\n$$\nLean 目标对这三类图的每个实现分别断言，该值可达到，且任何可行可见度都不超过该值。",
+      "title": "McNulty 猜想 1：路径图与偶圈的测量不相容性鲁棒性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043605-1A78-McNultyPathEvenCycleRobustness",
+  "review_scope": {
+    "boundary_cases": "At n=1 the graphs are the paths on two and three vertices and the cycle on four vertices, with common candidate one over the square root of two. Every included graph has minimum degree at least one and the trace coefficient has a positive dimension denominator.",
+    "correspondence": {
+      "conclusion": "Each branch asserts the given visibility is feasible in the closed interval and dominates all feasible visibilities for the family.",
+      "correspondence": "Proposition 2 identifies the realization-specific maxima with the graph invariant. Neighbor conjugation proves trace vanishing for all three families, identifying the target effects with Eq. (10).",
+      "definitions": "Eqs. (1)–(4) and (8)–(11) give the POVM, Hermitian involution, graph, noise and marginal conventions used in the target.",
+      "hypotheses": "Each branch uses a positive finite dimension and Hermitian involutions with anticommutation on edges and commutation on distinct nonedges. The family may be reducible.",
+      "reviewer": "site-review-016purPP2aqEbsxMST7HOuuXPp00H52cAg0WXoavGWA",
+      "scope": "The positive statement of McNulty’s full three-term equality is registered. Corollary 3 already supplies the cycle value, and the sharp path upper bounds are the remaining part in v1.",
+      "source_statement": "Conjecture 1 in §V.B.5, p. 9 names the 2n and 2n+1 vertex paths and the 2n+2 vertex cycle for each n ≥ 1, with one common value."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and defines its own realization, trace noise, effects, parent and visibility. Proposition 2 and the trace argument justify correspondence with the source. The solution separately imports the fixed TrureTuring result.",
+    "domains": "The common n is a natural number at least one. Realizations are finite complex matrix families indexed by the vertices, visibility lies in the closed real interval from zero to one, and signs form a two-element domain.",
+    "nonvacuity": "Proposition 1 gives a realization of every included graph in a positive finite dimension. At zero visibility a uniform positive parent over all assignments yields the two equal effects at every vertex.",
+    "preparer": "site-publication-af990b9e482478ed0e6021d6373c780180725fb0",
+    "reviewer": "site-review-016purPP2aqEbsxMST7HOuuXPp00H52cAg0WXoavGWA",
+    "source_sha256": "f8bb8ace725bf5d1bec973d4fd97c35ed80358a8225ab78b500614145e045650",
+    "target_digest": "23169f6a10f64140a7ff6b7301342a4dc138f9f7f68237f59b3d4080b091eb9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty"
+    ],
+    "locator": "§V.B.5, Conjecture 1, printed and PDF p. 9. Relevant definitions are in §II, pp. 2–3, Eqs. (2)–(4) and (8)–(11). Proposition 2 in §III, p. 4, states realization invariance.",
+    "path": "README.md",
+    "prior_credit": "McNulty gives the exact cycle formula in Corollary 3, the matching path lower bounds in Corollary 7, and numerical evidence in Figure 7. Conjecture 1 asks for the common exact value, leaving the sharp path upper bounds unresolved in v1. TrureTuring’s pinned McNultyPathRobustness.result proves the full assertion for every finite-dimensional realization.",
+    "revision": "af990b9e482478ed0e6021d6373c780180725fb0",
+    "sha256": "f8bb8ace725bf5d1bec973d4fd97c35ed80358a8225ab78b500614145e045650"
+  },
+  "source_digest": "f8bb8ace725bf5d1bec973d4fd97c35ed80358a8225ab78b500614145e045650",
+  "sources": {
+    "README.md": {
+      "sha256": "f8bb8ace725bf5d1bec973d4fd97c35ed80358a8225ab78b500614145e045650"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\n/-- A finite-dimensional realization of an anticommutation graph. -/\nstructure McNultyPathTarget.Realization {m d : ℕ} (G : SimpleGraph (Fin m))\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) : Prop where\n  dimension_pos : 1 ≤ d\n  hermitian : ∀ v, (A v).IsHermitian\n  square : ∀ v, A v * A v = 1\n  adjacent : ∀ u v, u ≠ v → G.Adj u v → A u * A v = -(A v * A u)\n  nonadjacent : ∀ u v, u ≠ v → ¬ G.Adj u v → A u * A v = A v * A u\n\n/-- Trace-normalized noise as in Eq. (9). -/\nnoncomputable def McNultyPathTarget.noisyObservable {m d : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) (η : ℝ) (v : Fin m) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (η : ℂ) • A v +\n    (((1 - η) / (d : ℝ) : ℝ) : ℂ) • ((A v).trace • (1 : Matrix (Fin d) (Fin d) ℂ))\n\n/-- The two effects of the noisy observable, with true denoting the plus sign. -/\nnoncomputable def McNultyPathTarget.effect {m d : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ) (η : ℝ) (v : Fin m) (s : Bool) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  (1 / 2 : ℂ) • (1 + (if s then (1 : ℂ) else -1) • McNultyPathTarget.noisyObservable A η v)\n\n/-- A positive normalized parent with both prescribed marginals at every vertex. -/\ndef McNultyPathTarget.JM {m d : ℕ} (A : Fin m → Matrix (Fin d) (Fin d) ℂ) (η : ℝ) : Prop :=\n  ∃ E : (Fin m → Bool) → Matrix (Fin d) (Fin d) ℂ,\n    (∀ a, (E a).PosSemidef) ∧\n    (∑ a, E a = 1) ∧\n    ∀ v s, (∑ a ∈ Finset.univ.filter (fun a => a v = s), E a) = McNultyPathTarget.effect A η v s\n\nnoncomputable def McNultyPathTarget.visibility (n : ℕ) : ℝ :=\n  (2 / (2 * (n : ℝ) + 2)) * (Real.sin (Real.pi / (2 * (n : ℝ) + 2)))⁻¹\n\n/-- McNulty's Conjecture 1 in arXiv:2511.15954v1, p. 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∀ d : ℕ, ∀ A : Fin (2 * n) → Matrix (Fin d) (Fin d) ℂ,\n      McNultyPathTarget.Realization (SimpleGraph.pathGraph (2 * n)) A →\n        IsGreatest {η : ℝ | η ∈ Set.Icc 0 1 ∧ McNultyPathTarget.JM A η}\n          (McNultyPathTarget.visibility n)) ∧\n    (∀ d : ℕ, ∀ A : Fin (2 * n + 1) → Matrix (Fin d) (Fin d) ℂ,\n      McNultyPathTarget.Realization (SimpleGraph.pathGraph (2 * n + 1)) A →\n        IsGreatest {η : ℝ | η ∈ Set.Icc 0 1 ∧ McNultyPathTarget.JM A η}\n          (McNultyPathTarget.visibility n)) ∧\n    (∀ d : ℕ, ∀ A : Fin (2 * n + 2) → Matrix (Fin d) (Fin d) ℂ,\n      McNultyPathTarget.Realization (SimpleGraph.cycleGraph (2 * n + 2)) A →\n        IsGreatest {η : ℝ | η ∈ Set.Icc 0 1 ∧ McNultyPathTarget.JM A η}\n          (McNultyPathTarget.visibility n))\n",
+    "state": "preparing",
+    "target_digest": "23169f6a10f64140a7ff6b7301342a4dc138f9f7f68237f59b3d4080b091eb9d"
+  },
+  "target_id": "proposition"
+}
