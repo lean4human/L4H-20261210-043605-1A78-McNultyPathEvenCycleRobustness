@@ -24,6 +24,30 @@
           "value": "精确阈值确定了奇数顶点和偶数顶点路径的最大联合可测可见度，并将它与已知的偶圈值联系起来。这也确定了原文推论 7 的路径下界可达到且为最优。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1 the graphs are the paths on two and three vertices and the cycle on four vertices, with common candidate one over the square root of two. Every included graph has minimum degree at least one and the trace coefficient has a positive dimension denominator.",
+        "correspondence": {
+          "conclusion": "Each branch asserts the given visibility is feasible in the closed interval and dominates all feasible visibilities for the family.",
+          "correspondence": "Proposition 2 identifies the realization-specific maxima with the graph invariant. Neighbor conjugation proves trace vanishing for all three families, identifying the target effects with Eq. (10).",
+          "definitions": "Eqs. (1)–(4) and (8)–(11) give the POVM, Hermitian involution, graph, noise and marginal conventions used in the target.",
+          "hypotheses": "Each branch uses a positive finite dimension and Hermitian involutions with anticommutation on edges and commutation on distinct nonedges. The family may be reducible.",
+          "reviewer": "site-review-016purPP2aqEbsxMST7HOuuXPp00H52cAg0WXoavGWA",
+          "scope": "The positive statement of McNulty’s full three-term equality is registered. Corollary 3 already supplies the cycle value, and the sharp path upper bounds are the remaining part in v1.",
+          "source_statement": "Conjecture 1 in §V.B.5, p. 9 names the 2n and 2n+1 vertex paths and the 2n+2 vertex cycle for each n ≥ 1, with one common value."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines its own realization, trace noise, effects, parent and visibility. Proposition 2 and the trace argument justify correspondence with the source. The solution separately imports the fixed TrureTuring result.",
+        "domains": "The common n is a natural number at least one. Realizations are finite complex matrix families indexed by the vertices, visibility lies in the closed real interval from zero to one, and signs form a two-element domain.",
+        "evidence": {
+          "audit_sha256": "69bb3518489690961493ae340bdd956cf8035dc042546faad99401661d503366",
+          "owner_pull_request": 1,
+          "proposal_sha256": "192d4f524a1108ec862e5c50571386aea8233604c1cf2696809384605190fc74"
+        },
+        "nonvacuity": "Proposition 1 gives a realization of every included graph in a positive finite dimension. At zero visibility a uniform positive parent over all assignments yields the two equal effects at every vertex.",
+        "preparer": "site-publication-af990b9e482478ed0e6021d6373c780180725fb0",
+        "reviewer": "site-review-016purPP2aqEbsxMST7HOuuXPp00H52cAg0WXoavGWA",
+        "source_sha256": "f8bb8ace725bf5d1bec973d4fd97c35ed80358a8225ab78b500614145e045650",
+        "target_digest": "23169f6a10f64140a7ff6b7301342a4dc138f9f7f68237f59b3d4080b091eb9d"
+      },
       "source": {
         "authors": [
           "Daniel McNulty"
@@ -34,7 +58,7 @@
         "revision": "af990b9e482478ed0e6021d6373c780180725fb0",
         "sha256": "f8bb8ace725bf5d1bec973d4fd97c35ed80358a8225ab78b500614145e045650"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "23169f6a10f64140a7ff6b7301342a4dc138f9f7f68237f59b3d4080b091eb9d"
     }
   }
