@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive dimension excludes the zero space. The explicit distinctness guards exclude self-pairs, and nonadjacent unequal vertices remain subject to commutation.",
+      "clause": "realization",
+      "conclusion": "Realization is the premise of each graph-specific implication. It supplies precisely the matrix identities used to interpret that graph as the family’s anticommutation graph.",
+      "definitions": "A Hermitian involution is a complex matrix equal to its conjugate transpose and squaring to the identity. The two multiplication identities encode Definition 1.",
+      "dependencies": "The definition uses Mathlib complex matrices and simple graph adjacency. It requires no choice of irreducible representation, Clifford generators or model dimension.",
+      "hypotheses": "The family acts on one finite-dimensional complex space with positive dimension. Reducible families and repeated commuting observables are allowed under the displayed relations.",
+      "nonvacuity": "Proposition 1 produces a realization for each simple connected graph in the target. The dimension may depend on the graph and the implication still covers every lawful choice.",
+      "quantifiers": "Every term of the matrix family is constrained, and each pair of distinct vertices falls under one of the two relations according to adjacency.",
+      "scope_and_credit": "McNulty defines these observables in Eqs. (2)–(4). His Proposition 2 supplies realization invariance and explains why a graph-level formula can be stated for every realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At visibility zero both effects equal the identity divided by two on these graphs. At visibility one they reduce to the sharp effects of Eq. (3).",
+      "clause": "trace_noise_and_effects",
+      "conclusion": "Trace is invariant under that conjugation, so it vanishes. The full Eq. (9) noise then yields precisely the two effects in Eq. (10) at each vertex.",
+      "definitions": "The noisy observable adds the trace times identity with factor (1−η)/d. The effect is half the identity plus half the signed noisy observable, with true for plus.",
+      "dependencies": "Scalar division in the trace coefficient is over the reals and then coerced to complex matrix scaling. The trace-zero correspondence uses the realization identities and cyclicity of trace.",
+      "hypotheses": "The dimension is positive. Each graph in Conjecture 1 has a neighbor at every vertex, whose involution conjugates the observable to its negative.",
+      "nonvacuity": "Positive dimension makes the trace normalization defined in the source and all three graph families have edges even at n=1. Both outcomes belong to the Boolean index.",
+      "quantifiers": "For each vertex, each real visibility in the enclosing interval and each of the two outcomes, the target computes the prescribed matrix effect.",
+      "scope_and_credit": "Eqs. (3), (9) and (10) are McNulty’s measurement conventions. The trace-zero explanation applies throughout the three graph families in the registered conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outcome set is finite and contains both signs at every vertex. Zero matrices for some outcomes are permitted by positive semidefiniteness.",
+      "clause": "parent_and_marginals",
+      "conclusion": "The target requires a single normalized parent that simultaneously recovers the two effects of every observable. This is feasibility in Eqs. (8) and (11).",
+      "definitions": "An assignment Fin m → Bool is an element of the Cartesian product of the two outcomes at all vertices. Filtering by a v = s selects the terms of the prescribed marginal.",
+      "dependencies": "The construction uses the finite sum over all Boolean assignments and the finite filtered sum at each vertex. PSD is the matrix predicate from Mathlib.",
+      "hypotheses": "Each parent matrix is positive semidefinite, the sum over the full outcome set is the identity, and the effects are the trace-noisy effects fixed in the preceding clause.",
+      "nonvacuity": "At η=0 each effect is I_d/2. Assigning I_d/2^m to every outcome produces total I_d and the required marginal at each vertex and sign.",
+      "quantifiers": "For a given family and visibility there is one parent indexed by all assignments to the vertices. The marginal identity is universal in both the vertex and the sign.",
+      "scope_and_credit": "McNulty defines POVMs in Eq. (1) and supplies the full product parent and its signed marginal equations in Eq. (11). The registration uses these for all three graph families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the cycle size is four, both path sizes are positive, and the expression is one over the square root of two. The source starts at this boundary.",
+      "clause": "common_visibility",
+      "conclusion": "The visibility expression specifies the real candidate supplied to IsGreatest in each branch. Attainment and maximality are asserted for that very number.",
+      "definitions": "The reciprocal of sin(π/(2n+2)) is the cosecant with its full argument. Both the numerator factor 2 and the denominator 2n+2 agree with the source.",
+      "dependencies": "Real.pi, Real.sin and inverse in ℝ implement the cosecant expression. Corollary 3 agrees after substituting the even cycle length 2n+2.",
+      "hypotheses": "The outer lower bound on n places 2n+2 at four or above. Consequently the angle is positive and at most π/4, so the denominator and the sine are nonzero.",
+      "nonvacuity": "For every allowed n the sine value is positive and the expression is finite. In each active branch IsGreatest requires the candidate itself to be feasible in the unit interval.",
+      "quantifiers": "The common threshold is a function of the same integer n for all three branches, with n ≥ 1 supplied by the outer binder of the target.",
+      "scope_and_credit": "The common formula comes from McNulty’s Conjecture 1 on p. 9. The cycle value already appears in his Corollary 3, Eq. (26), and Appendix F.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance is P₂ at n=1 and uses the same visibility as the other two branches. The interval endpoints zero and one are included in the comparison.",
+      "clause": "even_path_greatest",
+      "conclusion": "IsGreatest requires membership at the asserted value and η at most that value for every feasible η. This is the first equality term of the source conjecture.",
+      "definitions": "SimpleGraph.pathGraph (2*n) labels the path on 2n vertices. Real feasibility is the intersection of the closed unit interval and the predicate JM.",
+      "dependencies": "The branch uses the trace-noise, effect and parent definitions from the preceding clauses. Proposition 2 explains invariance across all lawful realizations.",
+      "hypotheses": "The graph-specific premise requires a positive finite dimension, Hermitian involutions, edge anticommutation and nonedge commutation throughout the family.",
+      "nonvacuity": "P₂ admits the two anticommuting Pauli observables in dimension two. Proposition 1 gives an admissible finite-dimensional family for every larger path.",
+      "quantifiers": "For all natural n ≥ 1 and every dimension and family on Fin (2*n), the implication constrains every realization of that even path individually.",
+      "scope_and_credit": "McNulty’s Corollary 7 supplies the matching lower bound, and the exact even-path maximum is a part of Conjecture 1. The pinned TrureTuring theorem supplies the sharp result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 this branch gives P₃. The single-vertex path is outside Conjecture 1 and each included vertex has a neighbor.",
+      "clause": "odd_path_greatest",
+      "conclusion": "IsGreatest asserts joint measurability at the stated threshold and bounds all feasible visibilities for the odd path, with the same threshold as for the even path.",
+      "definitions": "SimpleGraph.pathGraph (2*n+1) has 2n+1 vertices. The odd branch evaluates the visibility at n, so the algebraic denominator remains 2n+2.",
+      "dependencies": "The comparison uses Eq. (8) and the same prescribed effects and parent as in the even branch. Relabeling the vertices transports assignments and marginals.",
+      "hypotheses": "The same matrix and graph hypotheses apply to the odd path. Its two endpoints have neighbors, and any commuting twins allowed by the relations are included.",
+      "nonvacuity": "The Pauli sequence X,Z,X realizes P₃, since the endpoints commute and each anticommutes with the middle. Proposition 1 gives existence for larger odd paths.",
+      "quantifiers": "For each n ≥ 1 in the common outer binder, every dimension and realization of the 2n+1 vertex path falls under a separate implication.",
+      "scope_and_credit": "Corollary 7 gives McNulty’s odd-path lower bound and Conjecture 1 states its sharp value. The fixed TrureTuring result establishes the whole odd branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest cycle is C₄ at n=1. Each vertex has a neighbor, so the same trace-zero and closed-interval conventions apply at that boundary.",
+      "clause": "even_cycle_greatest",
+      "conclusion": "The attainable maximum for each cycle realization is the common visibility in the conjecture. This supplies its cycle equality and the comparison point for both paths.",
+      "definitions": "SimpleGraph.cycleGraph (2*n+2) labels the cycle using the same vertex count as the denominator in the visibility expression.",
+      "dependencies": "The branch uses the same noise and joint measurability predicates as the paths. Corollary 3 gives the formula at even length 2n+2, with realization invariance from Proposition 2.",
+      "hypotheses": "The realization premise enforces the closing edge as an anticommuting pair as well as the other cycle edges, and enforces commutation at each nonedge.",
+      "nonvacuity": "The Pauli sequence X,Z,X,Z realizes C₄ and Proposition 1 constructs a realization of each included simple connected even cycle.",
+      "quantifiers": "For each n ≥ 1 in the common outer binder, every lawful family on the even cycle with 2n+2 vertices is included, with its own finite dimension.",
+      "scope_and_credit": "McNulty proved the even-cycle formula in Corollary 3 and Appendix F. The fixed TrureTuring theorem includes it in the common statement together with both path cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "192d4f524a1108ec862e5c50571386aea8233604c1cf2696809384605190fc74",
+  "repository": "lean4human/L4H-20261210-043605-1A78-McNultyPathEvenCycleRobustness",
+  "reviewer_operation": "site-review-016purPP2aqEbsxMST7HOuuXPp00H52cAg0WXoavGWA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 1 on p. 9 of arXiv:2511.15954v1 uses one parameter n ≥ 1 and asserts a common exact value for the 2n and 2n+1 vertex paths and the 2n+2 vertex cycle. The three target branches use the same parameter and visibility and quantify over all finite-dimensional realizations, as justified by Proposition 2. The realization, noise and parent clauses account for Definition 1 and Eqs. (1)–(4) and (8)–(11), including both marginal signs, attainment inside the closed unit interval and the upper bound on every feasible visibility. Corollary 3 proves the cycle formula and Corollary 7 supplies matching path lower bounds in v1. The exact path comparisons are the conjectural part of the registered statement.",
+  "source_digest": "f8bb8ace725bf5d1bec973d4fd97c35ed80358a8225ab78b500614145e045650",
+  "target_id": "proposition"
+}
